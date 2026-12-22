@@ -1,5 +1,22 @@
 /*---------------------------------------------*/
 /* HOMEPAGE */
+:root {
+  /* Background colours */
+  --background: #1e1d2f;
+  --header-background: #14141f;
+  --card-background: #29283b;
+
+  /* Text colours */
+  --text-colour: #ffffff;
+  --muted-colour: #aaaaaa;
+
+  /* Accent colours */
+  --heading-colour: #428eff;
+  --hover-colour: #354ebd;
+
+  /* Borders */
+  --border-colour: #353449;
+}
 
 main {
   width: 90%;
@@ -26,7 +43,7 @@ main {
   max-width: 570px;
   height: 300px;
 
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 12px;
 }
 

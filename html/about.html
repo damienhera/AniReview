@@ -3,6 +3,7 @@
   <head>
     <!--Links-->
     <link rel="stylesheet" href="../src/css/style.css" />
+    <link rel="stylesheet" href="../src/css/about.css" />
 
     <!---->
     <title>AniReview</title>
@@ -14,13 +15,100 @@
       <h1>AniReview</h1>
       <!----->
       <nav class="navBar">
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="aniMain.html">Anime</a>
         <a href="manMain.html">Manga</a>
       </nav>
     </header>
 
-    <h1>About Page</h1>
-    <p>This is an aboout page or something</p>
+    <main class="about-container">
+      <!-- ABOUT INTRODUCTION -->
+      <section class="about-hero">
+        <h2>About AniReview</h2>
+
+        <p>Discover, explore and find your next favourite anime and manga.</p>
+      </section>
+
+      <!-- ABOUT INFORMATION -->
+      <section class="about-section">
+        <h2>What is AniReview?</h2>
+
+        <p>
+          AniReview is a website designed to help anime and manga enthusiasts
+          discover new series and explore existing ones. Whether you're looking
+          for something new to watch or want to learn more about a particular
+          series, AniReview provides a simple way to browse and discover anime
+          and manga.
+        </p>
+      </section>
+
+      <!-- PURPOSE -->
+      <section class="about-section">
+        <h2>Purpose and Disclaimers</h2>
+
+        <p>
+          This website was created for educational purposes, which was mainly to
+          learn website development. I do not claim any of the art or reviews
+          found in the anime and manga section as my own. The purpose of
+          AniReview was originally made to make discovering anime and manga
+          easier. Users can explore different titles, view ratings, read
+          descriptions and discover popular series.
+        </p>
+      </section>
+
+      <br />
+      <!-- CONTACT FORM -->
+      <section class="contact-section" id="contact">
+        <div class="contact-heading">
+          <h2>Contact Us</h2>
+
+          <p>Got any suggestions for improvements? Just get in touch. :></p>
+        </div>
+
+        <form class="contact-form" action="#" method="POST">
+          <!-- NAME -->
+          <div class="form-group">
+            <label for="name">Your Name</label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="form-group">
+            <label for="message">Your Message</label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Write your message here..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- SUBMIT BUTTON -->
+          <button type="submit" class="contact-button">Send Message</button>
+        </form>
+      </section>
+    </main>
   </body>
 </html>
