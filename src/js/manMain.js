@@ -7,6 +7,8 @@ import {
   setupCarouselControls,
 } from "./util.js"; //import functions
 
+///////////////////////////////////////////////////////////
+///load page
 document.addEventListener("DOMContentLoaded", () => {
   setTopManga();
   setTrendingManga();
@@ -15,7 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCardNavigation();
   setupCarouselControls();
 });
-
+////////////////////////////////////////////////
+//top manga
 async function setTopManga() {
   const result = await fetchData(`${apiUrl}/top/manga?limit=20`);
   console.log("Running animemain");
@@ -26,7 +29,8 @@ async function setTopManga() {
 
   duplicateCards("top-container");
 }
-
+//////////////////////////////////////////////////////////////
+//trending
 async function setTrendingManga() {
   const result = await fetchData(`${apiUrl}/manga/trending?limit=20`);
 

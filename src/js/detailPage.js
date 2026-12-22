@@ -1,8 +1,7 @@
 import { apiUrl, fetchData } from "./util.js";
 
 ////////////////////////////////////////////////////////
-// INITIALISE DETAIL PAGE
-////////////////////////////////////////////////////////
+// Load page
 
 document.addEventListener("DOMContentLoaded", () => {
   // Get URL parameters
@@ -26,8 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 ////////////////////////////////////////////////////////
-// LOAD ITEM INFORMATION
-////////////////////////////////////////////////////////
+// Load item info
 
 async function setData(url) {
   const result = await fetchData(url);
@@ -46,6 +44,7 @@ async function setData(url) {
   const english_title_Id = document.getElementById("title_english");
 
   // Information
+  const release_Id = document.getElementById("status");
   const type_Id = document.getElementById("type");
   const genre_Id = document.getElementById("genre");
   const themes_Id = document.getElementById("theme");
@@ -53,7 +52,7 @@ async function setData(url) {
   const rating_Id = document.getElementById("rating");
 
   ////////////////////////////////////////////////
-  // TITLES
+  // Titles
 
   title_Id.textContent = data.title_english || data.title || "Unknown title";
 
@@ -62,14 +61,16 @@ async function setData(url) {
   english_title_Id.textContent = data.title_english || data.title || "N/A";
 
   ////////////////////////////////////////////////
-  // IMAGE AND SYNOPSIS
+  //Images and synopsis
 
   image_Id.src = data.images?.jpg?.image_url || "../img/placeholder.png";
 
   syn_Id.textContent = data.synopsis || "No synopsis available.";
 
   ////////////////////////////////////////////////
-  // GENERAL INFORMATION
+  //Meta Data/general
+
+  release_Id.textContent += data.status || "N/A";
 
   type_Id.textContent += data.type || "N/A";
 
@@ -78,7 +79,7 @@ async function setData(url) {
   popularity_Id.textContent += data.popularity ?? "N/A";
 
   ////////////////////////////////////////////////
-  // GENRES
+  //genres
 
   const genres = data.genres || [];
 
@@ -87,7 +88,7 @@ async function setData(url) {
     : "N/A";
 
   ////////////////////////////////////////////////
-  // THEMES
+  //themes
 
   const themes = data.themes || [];
 
@@ -97,44 +98,38 @@ async function setData(url) {
 }
 
 ////////////////////////////////////////////////////////
-// LOAD REVIEWS
-////////////////////////////////////////////////////////
+//Load Reviews
 
 async function setReview(url, type) {
   const revUrl = `${url}/reviews?sort=most_helpful`;
-
   const result = await fetchData(revUrl);
 
-  if (!result) return;
+  if (!result) {
+    return;
+  }
 
   const data = result.data || [];
-
   const container = document.getElementById("review-container");
 
   // Remove loading placeholder
   const temp = document.getElementById("temp");
-
   if (temp) {
     temp.remove();
   }
 
   ////////////////////////////////////////////////
-  // CHECK FOR REVIEWS
+  //checking reviews
 
   if (data.length === 0) {
     const noReviews = document.createElement("p");
-
     noReviews.classList.add("no-reviews");
-
     noReviews.textContent = `No reviews available for this ${type} yet.`;
-
     container.appendChild(noReviews);
-
     return;
   }
 
   ////////////////////////////////////////////////
-  // GENERATE REVIEW CARDS
+  //Create cards
 
   for (const item of data) {
     createReviewCard(item, container);
@@ -142,19 +137,15 @@ async function setReview(url, type) {
 }
 
 ////////////////////////////////////////////////////////
-// CREATE REVIEW CARD
-////////////////////////////////////////////////////////
+//create review cards
 
 function createReviewCard(item, container) {
   ////////////////////////////////////////////////
-  // RETRIEVE DATA
+  //retrieve data
 
   const usernameTxt = item.user?.username || "Unknown user";
-
   const pfpUrl = item.user?.images?.jpg?.image_url || "../img/placeholder.png";
-
   const reviewTxt = item.review || "No review text available.";
-
   const revTags = item.tags || [];
 
   // Format date
@@ -165,63 +156,48 @@ function createReviewCard(item, container) {
     : "Unknown date";
 
   ////////////////////////////////////////////////
-  // CREATE REVIEW CARD
+  // Create review card
 
   const card = document.createElement("div");
-
   card.classList.add("review-card");
 
   ////////////////////////////////////////////////
-  // REVIEW HEADER
+  // Review header
 
   const cardHeader = document.createElement("div");
-
   cardHeader.classList.add("review-header");
 
   // User container
   const userCon = document.createElement("div");
-
   userCon.classList.add("review-user");
 
   // Profile picture
   const img = document.createElement("img");
-
   img.classList.add("review-pfp");
-
   img.src = pfpUrl;
-
   img.alt = `${usernameTxt}'s profile picture`;
 
   // Username
   const username = document.createElement("h4");
-
   username.classList.add("review-username");
-
   username.textContent = usernameTxt;
 
   // Date
   const date = document.createElement("p");
-
   date.classList.add("review-date");
-
   date.textContent = formattedDate;
 
   // Assemble header
   userCon.append(img, username);
-
   cardHeader.append(userCon, date);
-
   card.appendChild(cardHeader);
 
   ////////////////////////////////////////////////
-  // REVIEW BADGES
+  // badges/recommendations
 
   const badge = document.createElement("div");
-
   badge.classList.add("review-badge");
-
   const badgeTxt = document.createElement("span");
-
   badgeTxt.textContent = revTags.join(", ");
 
   // Recommendation status
@@ -232,43 +208,32 @@ function createReviewCard(item, container) {
   }
 
   badge.appendChild(badgeTxt);
-
   card.appendChild(badge);
 
   ////////////////////////////////////////////////
-  // REVIEW CONTENT
-
+  // Review content
   const content = document.createElement("div");
 
   content.classList.add("review-content");
-
   const review = document.createElement("p");
-
   review.classList.add("review-text", "collapsed");
-
   review.textContent = reviewTxt;
 
   ////////////////////////////////////////////////
-  // READ MORE BUTTON
+  // Read more button
 
   const toggle = document.createElement("button");
-
   toggle.classList.add("review-toggle");
-
   toggle.textContent = "Read More";
-
   toggle.addEventListener("click", () => {
     const isCollapsed = review.classList.toggle("collapsed");
-
     toggle.textContent = isCollapsed ? "Read More" : "Show Less";
   });
 
   content.append(review, toggle);
-
   card.appendChild(content);
 
   ////////////////////////////////////////////////
-  // ADD CARD TO CONTAINER
-
+  //add to container
   container.appendChild(card);
 }

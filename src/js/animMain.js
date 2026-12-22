@@ -8,8 +8,7 @@ import {
 } from "./util.js"; //import functions
 
 ////////////////////////////////////////////////////////
-// INITIALISE ANIME PAGE
-////////////////////////////////////////////////////////
+//Loading int the page
 
 document.addEventListener("DOMContentLoaded", () => {
   setTopAnime();
@@ -22,22 +21,19 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 ////////////////////////////////////////////////////////
-// TOP ANIME
-////////////////////////////////////////////////////////
+//top anime
 
 async function setTopAnime() {
-  const result = await fetchData(`${apiUrl}/top/anime?limit=20`);
+  const result = await fetchData(`${apiUrl}/top/anime?bypopularity`);
 
   if (!result) return;
 
   displayData("top-container", result.data, "anime");
-
   duplicateCards("top-container");
 }
 
 ////////////////////////////////////////////////////////
-// SEASONAL ANIME
-////////////////////////////////////////////////////////
+//seasonal
 
 async function setSeasonalAnime() {
   const date = new Date();
@@ -46,7 +42,6 @@ async function setSeasonalAnime() {
   const month = date.getMonth();
 
   let season;
-
   if (month <= 2) {
     season = "winter";
   } else if (month <= 5) {
@@ -61,16 +56,15 @@ async function setSeasonalAnime() {
     `${apiUrl}/seasons/${year}/${season}?limit=20`,
   );
 
-  if (!result) return;
-
+  if (!result) {
+    return;
+  }
   displayData("seasonal-container", result.data, "anime");
-
   duplicateCards("seasonal-container");
 }
 
 ////////////////////////////////////////////////////////
-// TRENDING ANIME
-////////////////////////////////////////////////////////
+//Trending Details
 
 async function setTrendingAnime() {
   const result = await fetchData(`${apiUrl}/anime/trending?limit=20`);

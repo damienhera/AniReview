@@ -8,14 +8,18 @@
     <script type="module" src="../src/js/detailPage.js"></script>
     <!---->
     <title>AniReview</title>
-  </head>
-  <body>
-    <header>
-      <h1>AniReview</h1>
-      <nav>
-        <a href="../index.html">Home</a>
-        <a href="aniMain.html">Anime</a>
-        <a href="manMain.html">Manga</a>
+  <header>
+      <a class="logo" href="../index.html">
+        <img src="../src/img/tv.png" alt="AniReview Logo" />
+        <h1>AniReview</h1>
+      </a>
+      <!----->
+      <nav class="navBar">
+        <ul>
+          <li><a href="../html/aniMain.html">Anime</a></li>
+          <li><a href="../html/manMain.html">Manga</a></li>
+          <li><a href="../html/about.html">About</a></li>
+        </ul>
       </nav>
     </header>
 
@@ -33,7 +37,7 @@
         </div>
         <h3>Information</h3>
         <div class="anime-metadata">
-          <p id="release">Release Date:</p>
+          <p id="status">Status: </p>
           <p id="type">Type:</p>
           <p id="genre">Genre:</p>
           <p id="theme">Themes:</p>

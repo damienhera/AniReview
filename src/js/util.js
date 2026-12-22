@@ -16,9 +16,8 @@ export async function fetchData(url) {
   }
 }
 
-////////////////////////////////////////////////////////
-// DISPLAY DATA
-////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////
+// Display data
 
 export function displayData(containerId, data, type) {
   const container = document.getElementById(containerId);
@@ -41,15 +40,12 @@ export function displayData(containerId, data, type) {
     // Image
     const image = document.createElement("img");
     image.classList.add("car-img");
-
     image.src = item.images?.jpg?.image_url || "../img/placeholder.png";
     image.alt = item.title || "Anime or manga poster";
 
     // Title
     const title = document.createElement("h3");
-
     const titleTxt = item.title_english || item.title || "Unknown";
-
     title.textContent = limitTitle(titleTxt);
 
     // Add elements to card
@@ -60,9 +56,8 @@ export function displayData(containerId, data, type) {
   }
 }
 
-////////////////////////////////////////////////////////
-// LIMIT TITLE LENGTH
-////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////
+// Limit title length
 
 export function limitTitle(title) {
   const maxLength = 40;
@@ -74,9 +69,8 @@ export function limitTitle(title) {
   return title;
 }
 
-////////////////////////////////////////////////////////
-// DUPLICATE CARDS
-////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////
+// duplicate cards
 
 export function duplicateCards(containerId) {
   const container = document.getElementById(containerId);
@@ -87,21 +81,17 @@ export function duplicateCards(containerId) {
 
   // Clone existing cards inside the same carousel
   const cards = Array.from(container.children);
-
   cards.forEach((card) => {
     const clone = card.cloneNode(true);
-
     clone.setAttribute("aria-hidden", "true");
-
     container.appendChild(clone);
   });
 
   container.dataset.duplicated = "true";
 }
 
-////////////////////////////////////////////////////////
-// CARD CLICK EVENTS
-////////////////////////////////////////////////////////
+/////////////////////////////////////////////////
+//card click
 
 export function setupCardNavigation() {
   // Event delegation
@@ -121,9 +111,8 @@ export function setupCardNavigation() {
   });
 }
 
-////////////////////////////////////////////////////////
-// CAROUSEL CONTROLS
-////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////
+// button contorls-carousel
 
 export function setupCarouselControls() {
   document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
