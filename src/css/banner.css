@@ -1,0 +1,50 @@
+/* FEATURED BANNER */
+
+.featured-banner {
+  width: 95%;
+  height: 230px;
+
+  margin: 25px auto 35px;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(90deg, rgba(20, 20, 35, 0.95), rgba(20, 20, 35, 0.4)),
+    url("../img/placeholder.png");
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: center;
+
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.banner-content {
+  max-width: 550px;
+}
+
+.banner-content h1 {
+  color: white;
+  font-size: 2rem;
+}
+
+.banner-content p {
+  color: #cccccc;
+}
+
+.banner-button {
+  display: inline-block;
+
+  padding: 10px 20px;
+
+  background: #428eff;
+  color: white;
+
+  text-decoration: none;
+  border-radius: 6px;
+
+  margin-top: 10px;
+}

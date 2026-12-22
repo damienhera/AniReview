@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <!--Links-->
+    <link rel="stylesheet" href="../src/css/style.css" />
+    <link rel="stylesheet" href="../src/css/carousel.css" />
+    <link rel="stylesheet" href="../src/css/banner.css" />
+
+    <script type="module" src="../src/js/manMain.js"></script>
+    <!---->
+    <title>AniReview</title>
+  </head>
+  <body>
+    <header>
+      <h1>AniReview</h1>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="aniMain.html">Anime</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="featured-banner">
+      <div class="banner-content">
+        <h1>Discover Your Next Favourite Manga</h1>
+        <p>Explore manga, discover new series and read reviews.</p>
+        <!--Create a explore page-->
+        <a class="banner-button"> Explore Manga </a>
+      </div>
+    </section>
+    <!------------------------------------------------------>
+
+    <!--Top Manga-->
+    <div>
+      <h2 class="section-title">Top Manga</h2>
+      <div class="carousel-wrapper">
+        <button class="carousel-arrow left" aria-label="Scroll left">
+          &#8678;<!--Arrow Ids-->
+        </button>
+        <div class="carousel">
+          <div class="group">
+            <article id="top-container"></article>
+          </div>
+        </div>
+        <button class="carousel-arrow right" aria-label="Scroll right">
+          &#8680;<!--Arrow Ids-->
+        </button>
+      </div>
+    </div>
+
+    <!--Trending Manga-->
+    <div>
+      <h2 class="section-title">Trending Manga</h2>
+      <div class="carousel-wrapper">
+        <button class="carousel-arrow left" aria-label="Scroll left">
+          &#8678;<!--Arrow Ids-->
+        </button>
+        <div class="carousel">
+          <div class="group">
+            <article id="trending-container"></article>
+          </div>
+        </div>
+        <button class="carousel-arrow right" aria-label="Scroll right">
+          &#8680;<!--Arrow Ids-->
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

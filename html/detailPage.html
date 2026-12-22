@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <!--Links-->
+    <link rel="stylesheet" href="../src/css/style.css" />
+    <link rel="stylesheet" href="../src/css/detailPage.css" />
+
+    <script type="module" src="../src/js/detailPage.js"></script>
+    <!---->
+    <title>AniReview</title>
+  </head>
+  <body>
+    <header>
+      <h1>AniReview</h1>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="aniMain.html">Anime</a>
+        <a href="manMain.html">Manga</a>
+      </nav>
+    </header>
+
+    <main class="detail-layout">
+      <!-- Anime/Manga Information -->
+      <section class="anime-info">
+        <img id="poster" src="../src/img/placeholder.png" alt="Anime poster" />
+
+        <h2 id="title">Title</h2>
+        <div class="alternative-titles">
+          <h3>Alternative Titles</h3>
+          <span id="title_japan">Japanese: </span>
+          <br />
+          <span id="title_english">English: </span>
+        </div>
+        <h3>Information</h3>
+        <div class="anime-metadata">
+          <p id="release">Release Date:</p>
+          <p id="type">Type:</p>
+          <p id="genre">Genre:</p>
+          <p id="theme">Themes:</p>
+          <p id="popularity">Popularity:</p>
+          <p id="rating">Rating:</p>
+        </div>
+      </section>
+
+      <!-- Synopsis and Reviews -->
+      <div class="detail-content">
+        <section class="synopsis-container">
+          <h2>Synopsis</h2>
+          <p id="syn">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          </p>
+        </section>
+
+        <article class="review-container" id="review-container">
+          <h2>Reviews</h2>
+
+          <!-- Individual review -->
+          <div class="review-card" id="temp">
+            <!--Review header-->
+            <div class="review-header">
+              <!--User information-->
+              <div class="review-user">
+                <img
+                  class="review-pfp"
+                  src="../src/img/placeholder.png"
+                  alt="Profile picture"
+                />
+                <h4 class="review-username">username</h4>
+              </div>
+
+              <!--Review date-->
+              <p class="review-date">date</p>
+            </div>
+
+            <!--Recommendation badge-->
+            <div class="review-badge">
+              <span>Recommended</span>
+            </div>
+
+            <!--Review content-->
+            <div class="review-content">
+              <p>Example review text...</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
