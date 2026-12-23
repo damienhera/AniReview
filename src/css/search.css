@@ -42,16 +42,22 @@ main {
   width: 100%;
   max-width: 570px;
   height: 300px;
+  opacity: 0.45;
 
   object-fit: contain;
   border-radius: 12px;
+}
+.hero img.background {
+  filter: blur(75px);
 }
 
 /* Hero heading */
 
 .hero h2 {
-  font-size: 32px;
+  font-size: 25px;
   text-align: center;
+  color: var(--muted-colour);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .hero p {
