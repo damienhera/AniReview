@@ -11,6 +11,7 @@ import {
 //Loading int the page
 
 document.addEventListener("DOMContentLoaded", () => {
+  console.log("index running");
   setTopAnime();
   setSeasonalAnime();
   setTrendingAnime();
@@ -59,6 +60,7 @@ async function setSeasonalAnime() {
   if (!result) {
     return;
   }
+
   displayData("seasonal-container", result.data, "anime");
   duplicateCards("seasonal-container");
 }

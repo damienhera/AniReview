@@ -106,7 +106,14 @@ export function setupCardNavigation() {
 
       if (!id || !type) return;
 
-      window.location.href = `detailPage.html?type=${type}&id=${id}`;
+      // Determine detail page location
+      const detailPage = window.location.pathname.includes("/html/")
+        ? "detailPage.html"
+        : "./html/detailPage.html";
+
+      // Navigate to detail page
+      console.log(`${detailPage}?type=${type}&id=${id}`);
+      window.location.href = `${detailPage}?type=${type}&id=${id}`;
     });
   });
 }

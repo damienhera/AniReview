@@ -6,7 +6,6 @@ import { apiUrl, fetchData } from "./util.js";
 document.addEventListener("DOMContentLoaded", () => {
   // Get URL parameters
   const params = new URLSearchParams(window.location.search);
-
   const itemId = params.get("id");
   const type = params.get("type");
 
